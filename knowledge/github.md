@@ -1385,12 +1385,6 @@ This is one of my GitHub repositories: Mouvies_recommendation.
 Main language: Jupyter Notebook.
 Code: https://github.com/sidicksino/Mouvies_recommendation (updated 2025-10-08, 1 stars).
 
-## GitHub project: SinoCoffee
-This is one of my GitHub repositories: SinoCoffee.
-Main language: TypeScript.
-Live demo: https://sino-coffee.vercel.app
-Code: https://github.com/sidicksino/SinoCoffee (updated 2025-10-06, 0 stars).
-
 ## GitHub project: SignUpSignIn-Django
 This is one of my GitHub repositories: SignUpSignIn-Django.
 Main language: Python.
@@ -1400,11 +1394,6 @@ Code: https://github.com/sidicksino/SignUpSignIn-Django (updated 2025-09-26, 0 s
 This is one of my GitHub repositories: insta_abeche.
 Main language: HTML.
 Code: https://github.com/sidicksino/insta_abeche (updated 2025-09-21, 0 stars).
-
-## GitHub project: sino_Ai
-This is one of my GitHub repositories: sino_Ai.
-Main language: JavaScript.
-Code: https://github.com/sidicksino/sino_Ai (updated 2025-08-25, 0 stars).
 
 ## GitHub project: Boutique_Backend
 This is one of my GitHub repositories: Boutique_Backend.

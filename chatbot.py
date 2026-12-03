@@ -612,10 +612,11 @@ class SidickBot:
             return "offtopic", []
         if _AI_QUESTION.search(question):
             return "ai", []
-        if _CONTACT_QUESTION.search(question) and not _NOT_CONTACT.search(question):
-            return "contact", []
-        # ...unless it names a project ("is SinoCoffee available online?", "how long did Wallet take?")
+        # A question that names a project ("the GitHub link of Sino Ai", "is SinoCoffee available online?",
+        # "how long did Wallet take?") is about that project, not about contacting Sidick or his prices.
         names_project = any(name in _norm(question) for name in self.project_index)
+        if _CONTACT_QUESTION.search(question) and not _NOT_CONTACT.search(question) and not names_project:
+            return "contact", []
         if _BUSINESS_QUESTION.search(question) and not names_project:
             return "business", []
         if _HIRE_REQUEST.search(question):

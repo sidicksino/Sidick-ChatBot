@@ -15,6 +15,9 @@ load_dotenv()
 USER = os.getenv("GITHUB_USER", "sidicksino")
 INCLUDE_FORKS = os.getenv("INCLUDE_FORKS", "0") == "1"
 README_LIMIT = 2500  # characters kept per README
+# Repos the bot must not link to (their projects are on the portfolio without a code link).
+# Same projects as HIDE_CODE in ingest_portfolio.py, listed here by repo name.
+HIDDEN_REPOS = {"sino_ai", "sinocoffee", "edge-nlp-assistant"}
 
 HEADERS = {"Accept": "application/vnd.github+json"}
 if os.getenv("GITHUB_TOKEN"):
@@ -74,7 +77,7 @@ def fetch_readme(name):
 
 
 def main():
-    repos = [r for r in fetch_repos() if INCLUDE_FORKS or not r["fork"]]
+    repos = [r for r in fetch_repos() if (INCLUDE_FORKS or not r["fork"]) and r["name"].lower() not in HIDDEN_REPOS]
     print(f"{len(repos)} repositories found for {USER}")
     sections, rate_limited = [], False
     for r in repos:

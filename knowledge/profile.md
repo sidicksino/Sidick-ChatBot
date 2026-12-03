@@ -68,7 +68,7 @@ En français : Calance AI est mon application mobile de suivi des calories par I
 A mobile app that lets you snap a photo of the ingredients in your fridge and instantly get a recipe. It uses an AI vision model (YOLOv8) to detect the ingredients and a large language model (OpenAI GPT-4o) to write the recipe, with a FastAPI (Python) backend. One of my favorite projects. Code: https://github.com/sidicksino/SnapChef
 
 ## Other repositories
-My GitHub has 63 public repositories. Pinned ones include AI, SinoCoffee, tchadInfos_version1, team_work, Boutique_Backend and Boutique_Frontend.
+My GitHub has 63 public repositories. Pinned ones include AI, tchadInfos_version1, team_work, Boutique_Backend and Boutique_Frontend.
 
 ## Where to find me
 Portfolio: https://www.sidickabdoulaye.com

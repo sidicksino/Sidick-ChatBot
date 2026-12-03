@@ -23,6 +23,10 @@ load_dotenv(ROOT / ".env")
 API = os.getenv("PORTFOLIO_API", "https://sidickportfolio.onrender.com").rstrip("/")
 SITE = os.getenv("PORTFOLIO_URL", "https://www.sidickabdoulaye.com").rstrip("/")
 OUT = ROOT / "knowledge" / "projects.md"
+# Projects kept in the portfolio repo instead of the dashboard (e.g. SINO Edge). Read when the
+# SidickPortfolio checkout sits next to this one; the site merges them the same way (projectData.js).
+LOCAL_PROJECTS = Path(os.getenv("PORTFOLIO_LOCAL_JSON",
+                                ROOT.parent / "SidickPortfolio" / "src" / "data" / "projects.local.json"))
 
 # Category id in the dashboard -> (section prefix chatbot.py looks for, plural label for lists).
 # The prefixes must match _PROJECT_HEADING and _CATEGORIES in chatbot.py.
@@ -32,6 +36,19 @@ CATEGORIES = {
     "ai": ("ML & AI project", "ML & AI projects"),
     "design": ("Design project", "design projects"),
 }
+
+
+# Projects whose code link is not given out (same list as HIDE_CODE_LINK in the portfolio's
+# src/data/projectData.js). Their repo URL stays in the dashboard; the bot just never shares it.
+HIDE_CODE = {"sino ai", "sinocoffee", "sino edge"}
+
+
+def hide_code_links(projects):
+    for p in projects:
+        if (p.get("title_en") or "").strip().lower() in HIDE_CODE:
+            p["github_url"] = ""
+            p["code_private"] = True
+    return projects
 
 
 def fetch(attempts=5):
@@ -68,6 +85,8 @@ def section(p):
         links.append(f"Code: {p['github_url']}")
     if links:
         lines.append(" — ".join(links))
+    if p.get("code_private"):
+        lines.append("The code is not public, so I don't share a code link for it.")
     if p.get("featured"):
         lines.append("One of the featured projects on my portfolio.")
     return "\n".join(line for line in lines if line)
@@ -106,12 +125,26 @@ def build(projects):
     return "\n".join(out) + "\n"
 
 
+def with_local(projects):
+    """Add the repo-only projects, skipping any the dashboard already has (same English title)."""
+    if not LOCAL_PROJECTS.exists():
+        return projects
+    import json
+    titles = {(p.get("title_en") or "").strip().lower() for p in projects}
+    extra = [p for p in json.loads(LOCAL_PROJECTS.read_text(encoding="utf-8"))
+             if (p.get("title_en") or "").strip().lower() not in titles]
+    if extra:
+        print(f"  + {len(extra)} from {LOCAL_PROJECTS.name}: {', '.join(p['title_en'] for p in extra)}")
+    return projects + extra
+
+
 def main():
     projects = fetch()
     if projects is None:
         print(f"Could not reach {API}; kept the existing {OUT.name}.")
         return 1
-    OUT.write_text(build(projects), encoding="utf-8")
+    projects = with_local(projects)
+    OUT.write_text(build(hide_code_links(projects)), encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(projects)} projects.")
     return 0
 

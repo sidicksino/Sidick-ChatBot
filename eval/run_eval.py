@@ -172,7 +172,12 @@ CASES = [
     dict(q="ur email pls", kind=A, has=[r"sidickabdoulayesino1@gmail\.com"]),
     # --- follow-up conversations (the last turn is checked; earlier turns use the bot's real answers)
     dict(chat=["Tell me about SinoCoffee", "Can I see it live?"], kind=A, has=[r"sino-coffee\.vercel\.app"]),
-    dict(chat=["Tell me about SinoCoffee", "And the code?"], kind=A, has=[r"github\.com/sidicksino/SinoCoffee"]),
+    # SinoCoffee, Sino Ai and SINO Edge have no public code link (HIDE_CODE in ingest_portfolio.py).
+    dict(chat=["Tell me about SinoCoffee", "And the code?"], kind=A, has=[r"not (publicly )?(public|available|shared)"],
+         **{"not": [r"github\.com/sidicksino/SinoCoffee"]}),
+    dict(q="Give me the GitHub link of Sino Ai", kind=A, has=[r"not (publicly )?(public|available|shared)"],
+         **{"not": [r"github\.com/sidicksino/sino_Ai", r"Phone:"]}),
+    dict(chat=["Tell me about Wallet", "And the code?"], kind=A, has=[r"github\.com/sidicksino/wallet"]),
     dict(chat=["Tell me about AAPT", "Is it live?"], kind=A, has=[r"aapt-eight\.vercel\.app"]),
     dict(chat=["Parle-moi de Wallet", "C'est fait avec quoi ?"], kind=A, has=[r"React Native"], lang="fr"),
     dict(chat=["Where do you study?", "Which year?"], kind=A, has=[r"\b4|fourth"]),
